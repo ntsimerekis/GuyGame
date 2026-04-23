@@ -1,0 +1,35 @@
+class GuyGame {
+	static GuyGame instance;
+	field Guy guy;
+	field boolean exit;
+
+	constructor GuyGame new() {
+		do Screen.clearScreen();
+		let guy = Guy.new(5, 5);
+		let exit = 0;
+
+		return this;
+	}
+
+	method void dispose() {
+		do Memory.deAlloc(this);
+		return;
+	}	
+	
+	method void run() {
+		var char key;
+		while (~exit) {
+			let key = Keyboard.keyPressed();	
+			if (key = 130) {
+				do guy.move(1);
+			} else {
+				if (key = 132) {
+					do guy.move(0);
+				}
+			}
+			do Sys.wait(50);
+		}
+
+		return;
+	}
+}

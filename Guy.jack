@@ -1,0 +1,55 @@
+class Guy {
+	field int x, y;
+	field int width, height;
+
+	constructor Guy new(int Ax, int Ay) {
+		let x = Ax;
+		let y = Ay;
+
+		let width = 3;
+		let height = 100;
+		do show();
+		return this;
+	}
+
+	method void dispose() {
+		do Memory.deAlloc(this);
+		return;
+	}
+
+	method void show() {
+		do Screen.setColor(true);
+		do draw();
+
+		return;
+	}
+
+	method void clear() {
+		do Screen.setColor(false);
+		do draw();
+
+		return;
+	}
+
+	method void draw() {
+		do Screen.drawRectangle(x, y, x + width, y + height);
+		return;
+	}
+	
+	/***
+	direction = 0 -> right
+	direction = 1 -> left
+	*/
+   	method void move(int direction) {
+		do clear();
+		if (direction = 1) {
+		    let x = x - 1;
+		}
+		else {
+		    let x = x + 1;
+		}
+		do show();
+			
+		return;
+	}
+}
